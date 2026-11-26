@@ -1,8 +1,10 @@
 import { centroid, distance } from '../../../shared/geometry';
 import type { Balance, Contacts, Limb, Point, Route } from '../../../shared/types';
-import { grip, holdAt } from '../../wall';
+import { grip, holdAt } from '../../wall/lib/holds';
 
 export const limbs: Limb[] = ['lh', 'rh', 'lf', 'rf'];
+export const handLimbs: Limb[] = ['lh', 'rh'];
+export const footLimbs: Limb[] = ['lf', 'rf'];
 export const limbNames = { lh: '左手', rh: '右手', lf: '左脚', rf: '右脚' };
 export const limbTags = { lh: 'LH', rh: 'RH', lf: 'LF', rf: 'RF' };
 
@@ -12,6 +14,10 @@ export function body(route: Route, contacts: Contacts): Point {
   return { x: hands.x * .52 + feet.x * .48, y: hands.y * .53 + feet.y * .47 };
 }
 
+/**
+ * 支撑余量。传入 released 时按“该肢体已卸下”的三点支撑计算，
+ * 用于判断某只手/脚能否离墙休息，以及动作过程中能否撑住。
+ */
 export function balance(route: Route, contacts: Contacts, released?: Limb): Balance {
   const anchors = limbs.filter(limb => limb !== released).map(limb => holdAt(route, contacts[limb]));
   const center = body(route, contacts);

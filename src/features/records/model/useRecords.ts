@@ -1,24 +1,30 @@
 import { computed, ref } from 'vue';
-import type { Attempt, MoveRecord } from '../../../shared/types';
-import { readAttempts, saveAttempts } from '../lib/storage';
+import type { Attempt, Step } from '../../../shared/types';
+import { migrateLegacy, readAttempts, saveAttempts } from '../lib/storage';
 
 export function useRecords() {
-  const attempts = ref(readAttempts(window.localStorage));
+  const attempts = ref<Attempt[]>([]);
   const active = ref<Attempt | null>(null);
   const step = ref(0);
   const stored = ref(true);
-  const frame = computed(() => active.value?.moves[step.value] ?? null);
-  function add(routeId: string, result: Attempt['result'], moves: MoveRecord[]) {
-    const item = { id: crypto.randomUUID(), routeId, result, moves: [...moves], at: Date.now() };
+  const frame = computed<Step | null>(() => active.value?.steps[step.value] ?? null);
+
+  // 先尝试迁移旧版记录，再读当前版本的存档。
+  const legacy = migrateLegacy(window.localStorage);
+  if (legacy.length) saveAttempts(window.localStorage, [...legacy, ...readAttempts(window.localStorage)].slice(0, 30));
+  attempts.value = readAttempts(window.localStorage);
+  function add(routeId: string, result: Attempt['result'], steps: Step[]) {
+    const item = { id: crypto.randomUUID(), routeId, result, steps: [...steps], at: Date.now() };
     attempts.value = [item, ...attempts.value].slice(0, 30);
     stored.value = saveAttempts(window.localStorage, attempts.value);
+    return item;
   }
   function open(attempt: Attempt) {
     active.value = attempt;
-    step.value = attempt.moves.length - 1;
+    step.value = attempt.steps.length - 1;
   }
   function jump(index: number) {
-    if (active.value && Number.isInteger(index) && index >= 0 && index < active.value.moves.length) step.value = index;
+    if (active.value && Number.isInteger(index) && index >= 0 && index < active.value.steps.length) step.value = index;
   }
   function close() {
     active.value = null;

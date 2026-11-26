@@ -4,6 +4,9 @@ import type { Attempt } from '../../../shared/types';
 import { routes } from '../../wall';
 
 defineProps<{ attempts: Attempt[]; stored: boolean }>();
+function moves(item: Attempt) {
+  return item.steps.filter(step => step.kind === 'move').length;
+}
 defineEmits<{ open: [item: Attempt] }>();
 </script>
 
@@ -16,7 +19,7 @@ defineEmits<{ open: [item: Attempt] }>();
       <button v-for="item in attempts" :key="item.id" @click="$emit('open',item)">
         <span class="outcome" :class="item.result">{{ item.result === 'success' ? '完攀' : '坠落' }}</span>
         <b>{{ routes.find(route => route.id === item.routeId)?.name ?? item.routeId }}</b>
-        <span>{{ item.moves.length }} 步</span>
+        <span>{{ moves(item) }} 步 · {{ item.steps.length }} 段</span>
         <ChevronRight :size="15" />
       </button>
     </div>

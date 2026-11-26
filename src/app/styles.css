@@ -143,3 +143,72 @@ h2 { font-weight: 700; font-size: 15px; }
   .wall-bottom { padding: 7px 11px; }
   .console-head { padding: 10px 15px; }
 }
+
+/* 肌群余量 */
+.timer-line b { font: 700 13px/1 'Barlow Condensed', sans-serif; color: #d8e6cf; }
+.energy-line b small { color: var(--muted); font-size: 13px; }
+.limb-meters { display: grid; gap: 5px; margin-top: 10px; }
+.limb-meter { display: grid; grid-template-columns: 26px 1fr 30px; align-items: center; gap: 7px; font-size: 11px; color: var(--muted); }
+.limb-meter small { font-family: 'Barlow Condensed', sans-serif; letter-spacing: .03em; }
+.limb-meter b { text-align: right; font-size: 12px; color: #cfdec9; }
+.limb-meter .energy-meter { margin-top: 0; height: 7px; }
+.limb-meter.low small, .limb-meter.low b { color: #ffb3a4; }
+.limb-meter.low .energy-meter i { background: #f3947f; }
+.energy-line small { color: var(--muted); font-size: 13px; }
+.limb-button { grid-template-columns: auto 1fr auto auto; }
+.limb-button em { font-size: 11px; color: var(--muted); font-style: normal; }
+.limb-button.spent { opacity: .6; }
+.limb-button.held { border-color: var(--yellow); }
+.limb-button:disabled { opacity: .45; }
+.console-sub-timer { font-size: 12px; color: var(--muted); padding: 0 15px 8px; }
+.timer-line { padding: 0 15px 10px; font-size: 12px; color: var(--muted); }
+
+/* 休息计划 */
+.plan-panel .section-heading { margin-bottom: 8px; }
+.plan-panel .section-heading > span { color: var(--muted); font-size: 12px; }
+.plan-hint, .plan-note { color: var(--muted); font-size: 12px; line-height: 1.45; margin: 4px 0 8px; }
+.plan-note { color: #f0c98a; }
+.plan-list { display: grid; gap: 6px; margin-top: 8px; }
+.plan-card { display: grid; grid-template-columns: 62px 74px 1fr; align-items: center; gap: 8px; text-align: left; background: #23382f; border: 1px solid #435a4d; border-radius: 6px; padding: 7px 9px; font-size: 11px; }
+.plan-card:hover:not(:disabled) { background: #2d473a; }
+.plan-card.current { border-color: var(--yellow); background: #3b4530; box-shadow: inset 3px 0 var(--yellow); }
+.plan-card:disabled { opacity: .55; }
+.plan-score, .plan-time { display: grid; gap: 2px; }
+.plan-score b { font: 700 19px/1 'Barlow Condensed', sans-serif; color: #bfe0a6; }
+.plan-score small, .plan-time small { color: var(--muted); font-size: 10px; }
+.plan-time b { font-size: 12px; }
+.plan-body { color: #dbe7d8; line-height: 1.35; }
+.plan-clear { display: flex; align-items: center; gap: 6px; margin-top: 9px; min-height: 33px; padding: 0 10px; background: #304a3d; border: 1px solid #617665; border-radius: 5px; font-size: 12px; }
+.plan-clear:hover { background: #3d5a4a; }
+
+/* 计划休息与手动休息 */
+.plan-step { display: grid; gap: 5px; margin: 8px 0; padding: 8px 9px; background: #34452f; border: 1px solid #6a7c4d; border-radius: 6px; font-size: 12px; }
+.plan-step > div { display: flex; align-items: center; gap: 6px; }
+.plan-step small { color: var(--muted); font-size: 11px; }
+.plan-step.broken { background: #3f3a2a; border-color: #80693a; }
+.rest-execute { min-height: 34px; border: 0; border-radius: 5px; background: #d8e4bc; color: #22301f; font-weight: 700; font-size: 12px; }
+.rest-execute:hover:not(:disabled) { background: #eaf2d2; }
+.rest-execute:disabled { opacity: .5; }
+.rest-preview { margin: 8px 0; padding: 8px 9px; background: #253a31; border: 1px dashed #617665; border-radius: 6px; }
+.rest-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+.rest-head b { font-size: 12px; }
+.icon-text { border: 0; background: none; color: var(--muted); font-size: 11px; text-decoration: underline; }
+.rest-seconds { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.rest-seconds button { min-width: 42px; height: 31px; border: 1px solid #4c6053; background: #253a31; border-radius: 5px; font-size: 12px; }
+.rest-seconds button.current { border-color: var(--yellow); color: var(--yellow); }
+.rest-seconds button:disabled { opacity: .35; }
+.manual-rest { padding-top: 4px; }
+.manual-rest h2 { font-size: 13px; margin-bottom: 2px; }
+.limb-shifts { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; margin: 4px 0 8px; font-size: 12px; }
+.limb-shifts > div { display: flex; align-items: baseline; gap: 6px; }
+.limb-shifts small { color: var(--muted); }
+.limb-shifts b { color: #cfdec9; }
+.limb-shifts b.gain { color: #bfe0a6; }
+.limb-shifts b.loss { color: #ffb3a4; }
+.limb-shifts span { color: var(--muted); margin-left: auto; }
+
+.execute.secondary { margin-top: 6px; background: #354f41; color: #eff5e6; }
+.execute.secondary:hover:not(:disabled) { background: #436351; }
+.rest-custom { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
+.rest-custom input { width: 56px; height: 31px; padding: 0 6px; border: 1px solid #4c6053; background: #1b2c25; color: inherit; border-radius: 5px; font: inherit; }
+.plan-tip { color: #a9bfa6; font-size: 11px; line-height: 1.4; margin: 0 0 8px; }
